@@ -45,6 +45,37 @@ Note: Installation via the Arduino Library Manager is coming soon.
    Plotter` via the `Tools` menu to observe the measurement values. Note that
    the `Baud Rate` in the corresponding window has to be set to `115200 baud`.
 
+# SFM3300-D support
+
+This fork adds an SFM3300-D interface using the same Sensirion Core
+dependency. Start the I²C bus at up to 400 kHz and enable the sensor's 5 V
+supply before calling `begin`. Call `readMeasurement` only after
+`begin` succeeds.
+
+```cpp
+#include <SensirionI2CSfm3300D.h>
+
+SensirionI2CSfm3300D sensor;
+
+// After Wire.begin() and sensor power-up:
+uint16_t error = sensor.begin(Wire);
+
+// In the sampling loop, at least 500 us between attempts:
+float flow;
+if (error == 0 && sensor.readMeasurement(flow) == 0) {
+    // Use flow in standard liters per minute.
+}
+```
+
+Startup waits for power-up, starts measurement, discards the first read
+(which may be NACKed), and sends the start command again. Output uses the
+SFM3300-D air calibration at address `0x40` and is updated only when the
+full frame passes CRC. The caller controls the read cadence. If the
+sensor stops responding, power-cycle it and call `begin` again.
+
+See the [SFM3300-D datasheet](https://sensirion.com/media/documents/8ECF0D28/62D13110/Sensirion_Datasheet_SFM3300-AW_SFM3300-D.pdf)
+and the [SFM3xxx I²C functional description](https://sensirion.com/media/documents/BE7405C4/62D13098/Sensirion_I2C_Functional_Description_SFM3xxx.pdf).
+
 # Contributing
 
 **Contributions are welcome!**
