@@ -40,10 +40,8 @@
 
 SensirionI2CSfm3000 sfm;
 
-
 float scalingFactor = 140.0;
 float offset = 32000;
-
 
 void setup() {
 
@@ -73,7 +71,7 @@ void setup() {
     }
 
     error = sfm.startContinuousMeasurement();
-    
+
     if (error) {
         Serial.print("Error trying to execute startContinuousMeasurement(): ");
         errorToString(error, errorMessage, 64);
