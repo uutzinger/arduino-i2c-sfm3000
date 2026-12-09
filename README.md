@@ -10,8 +10,8 @@
 
 | Model | Header | Driver class | Default address | Factory air scale | Factory air offset |
 | --- | --- | --- | --- | --- | --- |
-| SFM3000 | `SensirionI2CSfm3000.h` | `SensirionI2CSfm3000` | `0x40` | 140 counts/slm | 32000 counts |
-| SFM3300-D | `SensirionI2CSfm3300D.h` | `SensirionI2CSfm3300D` | `0x40` | 120 counts/slm | 32768 counts |
+| [SFM3000](https://sensirion.com/products/catalog/SFM3000-200) | `SensirionI2CSfm3000.h` | `SensirionI2CSfm3000` | `0x40` | 140 counts/slm | 32000 counts |
+| [SFM3300-D](https://sensirion.com/products/catalog/SFM3300-D) | `SensirionI2CSfm3300D.h` | `SensirionI2CSfm3300D` | `0x40` | 120 counts/slm | 32768 counts |
 
 ## Documentation
 
