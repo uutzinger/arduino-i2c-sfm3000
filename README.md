@@ -1,6 +1,12 @@
 # Sensirion SFM3000 and SFM3300-D Arduino Library
 
-This Arduino library reads signed, temperature-compensated flow from the Sensirion SFM3000 and SFM3300-D over I²C. Both drivers provide CRC-checked raw and scaled readings, factory identification and calibration readback, and soft reset.
+<table>
+  <tr>
+    <td><img src="assets/SFM3300D.png" alt="SFM flow sensor" width="240"><img src="assets/SFM3000.png" alt="SFM flow sensor" width="240"></td>
+    <td>This Arduino library reads signed, temperature-compensated flow from the Sensirion SFM3000 and SFM3300-D over I²C. Both drivers provide CRC-checked raw and scaled readings, factory identification and calibration readback, and soft reset.</td>
+  </tr>
+</table>
+
 
 | Model | Header | Driver class | Default address | Factory air scale | Factory air offset |
 | --- | --- | --- | --- | --- | --- |
